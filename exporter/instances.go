@@ -21,7 +21,7 @@ const (
 	// CPU-cost = 7.2 memory-GB-cost
 
 	// https://engineering.empathy.co/cloud-finops-part-4-kubernetes-cost-report/
-	cpuMemRelation = 7.2
+	// cpuMemRelation = 7.2
 )
 
 func (e *Exporter) getInstances() {
@@ -54,12 +54,12 @@ func (e *Exporter) getInstanceVCpu(instance string) string {
 	return strconv.Itoa(int(e.instances[instance].VCpu))
 }
 
-func (e *Exporter) getNormalizedCost(value float64, instance string) (float64, float64) {
-	vcpu := e.instances[instance].VCpu
-	memory := e.instances[instance].Memory / 1024
+// func (e *Exporter) getNormalizedCost(value float64, instance string) (float64, float64) {
+// 	vcpu := e.instances[instance].VCpu
+// 	memory := e.instances[instance].Memory / 1024
 
-	memoryCost := value / (cpuMemRelation*float64(vcpu) + float64(memory))
-	vcpuCost := cpuMemRelation * memoryCost
+// 	memoryCost := value / (cpuMemRelation*float64(vcpu) + float64(memory))
+// 	vcpuCost := cpuMemRelation * memoryCost
 
-	return vcpuCost, memoryCost
-}
+// 	return vcpuCost, memoryCost
+// }

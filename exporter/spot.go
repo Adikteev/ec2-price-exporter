@@ -52,23 +52,23 @@ func (e *Exporter) getSpotPricing(region string, scrapes chan<- scrapeResult) {
 				VCpu:               e.getInstanceVCpu(string(price.InstanceType)),
 			}
 
-			vcpu, memory := e.getNormalizedCost(value, string(price.InstanceType))
-			scrapes <- scrapeResult{
-				Name:              "ec2_memory",
-				Value:             memory,
-				Region:            region,
-				AvailabilityZone:  *price.AvailabilityZone,
-				InstanceType:      string(price.InstanceType),
-				InstanceLifecycle: "spot",
-			}
-			scrapes <- scrapeResult{
-				Name:              "ec2_vcpu",
-				Value:             vcpu,
-				Region:            region,
-				AvailabilityZone:  *price.AvailabilityZone,
-				InstanceType:      string(price.InstanceType),
-				InstanceLifecycle: "spot",
-			}
+			// vcpu, memory := e.getNormalizedCost(value, string(price.InstanceType))
+			// scrapes <- scrapeResult{
+			// 	Name:              "ec2_memory",
+			// 	Value:             memory,
+			// 	Region:            region,
+			// 	AvailabilityZone:  *price.AvailabilityZone,
+			// 	InstanceType:      string(price.InstanceType),
+			// 	InstanceLifecycle: "spot",
+			// }
+			// scrapes <- scrapeResult{
+			// 	Name:              "ec2_vcpu",
+			// 	Value:             vcpu,
+			// 	Region:            region,
+			// 	AvailabilityZone:  *price.AvailabilityZone,
+			// 	InstanceType:      string(price.InstanceType),
+			// 	InstanceLifecycle: "spot",
+			// }
 		}
 	}
 }

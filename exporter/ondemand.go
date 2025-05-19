@@ -102,7 +102,7 @@ func (e *Exporter) getOnDemandPricing(region string, scrapes chan<- scrapeResult
 		}
 		log.Debugf("Creating new metric: ec2{region=%s, instance_type=%s, product_description=%s} = %v.", region, out.Product.Attributes["instanceType"], out.Product.Attributes["operatingSystem"], value)
 
-		vcpu, memory := e.getNormalizedCost(value, out.Product.Attributes["instanceType"])
+		// vcpu, memory := e.getNormalizedCost(value, out.Product.Attributes["instanceType"])
 		for _, az := range azs {
 			scrapes <- scrapeResult{
 				Name:               "ec2",
@@ -116,22 +116,22 @@ func (e *Exporter) getOnDemandPricing(region string, scrapes chan<- scrapeResult
 				Memory:             e.getInstanceMemory(out.Product.Attributes["instanceType"]),
 				VCpu:               e.getInstanceVCpu(out.Product.Attributes["instanceType"]),
 			}
-			scrapes <- scrapeResult{
-				Name:              "ec2_memory",
-				Value:             memory,
-				Region:            region,
-				AvailabilityZone:  az,
-				InstanceType:      out.Product.Attributes["instanceType"],
-				InstanceLifecycle: "ondemand",
-			}
-			scrapes <- scrapeResult{
-				Name:              "ec2_vcpu",
-				Value:             vcpu,
-				Region:            region,
-				AvailabilityZone:  az,
-				InstanceType:      out.Product.Attributes["instanceType"],
-				InstanceLifecycle: "ondemand",
-			}
+			// scrapes <- scrapeResult{
+			// 	Name:              "ec2_memory",
+			// 	Value:             memory,
+			// 	Region:            region,
+			// 	AvailabilityZone:  az,
+			// 	InstanceType:      out.Product.Attributes["instanceType"],
+			// 	InstanceLifecycle: "ondemand",
+			// }
+			// scrapes <- scrapeResult{
+			// 	Name:              "ec2_vcpu",
+			// 	Value:             vcpu,
+			// 	Region:            region,
+			// 	AvailabilityZone:  az,
+			// 	InstanceType:      out.Product.Attributes["instanceType"],
+			// 	InstanceLifecycle: "ondemand",
+			// }
 		}
 	}
 
@@ -143,7 +143,7 @@ func (e *Exporter) getAZs(region string) []string {
 	tmpazs, err := ec2Svc.DescribeAvailabilityZones(context.TODO(), &ec2.DescribeAvailabilityZonesInput{
 		Filters: []ec2types.Filter{
 			{
-				Name:   aws.String("group-name"),
+				Name:   aws.String("region-name"),
 				Values: []string{region},
 			},
 		}})

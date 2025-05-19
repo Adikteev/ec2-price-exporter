@@ -78,7 +78,7 @@ func (e *Exporter) getSavingPlanPricing(region string, scrapes chan<- scrapeResu
 		}
 		log.Debugf("Creating new metric: ec2{region=%s, instance_type=%s, product_description=%s} = %v.", region, planProperties.InstanceType, planProperties.ProductDescription, value)
 
-		vcpu, memory := e.getNormalizedCost(value, planProperties.InstanceType)
+		// vcpu, memory := e.getNormalizedCost(value, planProperties.InstanceType)
 		scrapes <- scrapeResult{
 			Name:               "ec2",
 			Value:              value,
@@ -92,26 +92,26 @@ func (e *Exporter) getSavingPlanPricing(region string, scrapes chan<- scrapeResu
 			Memory:             e.getInstanceMemory(planProperties.InstanceType),
 			VCpu:               e.getInstanceVCpu(planProperties.InstanceType),
 		}
-		scrapes <- scrapeResult{
-			Name:               "ec2_memory",
-			Value:              memory,
-			Region:             region,
-			InstanceType:       planProperties.InstanceType,
-			InstanceLifecycle:  "ondemand",
-			SavingPlanOption:   string(plan.SavingsPlanOffering.PaymentOption),
-			SavingPlanDuration: SecondsToYears(plan.SavingsPlanOffering.DurationSeconds),
-			SavingPlanType:     string(plan.SavingsPlanOffering.PlanType),
-		}
-		scrapes <- scrapeResult{
-			Name:               "ec2_vcpu",
-			Value:              vcpu,
-			Region:             region,
-			InstanceType:       planProperties.InstanceType,
-			InstanceLifecycle:  "ondemand",
-			SavingPlanOption:   string(plan.SavingsPlanOffering.PaymentOption),
-			SavingPlanDuration: SecondsToYears(plan.SavingsPlanOffering.DurationSeconds),
-			SavingPlanType:     string(plan.SavingsPlanOffering.PlanType),
-		}
+		// scrapes <- scrapeResult{
+		// 	Name:               "ec2_memory",
+		// 	Value:              memory,
+		// 	Region:             region,
+		// 	InstanceType:       planProperties.InstanceType,
+		// 	InstanceLifecycle:  "ondemand",
+		// 	SavingPlanOption:   string(plan.SavingsPlanOffering.PaymentOption),
+		// 	SavingPlanDuration: SecondsToYears(plan.SavingsPlanOffering.DurationSeconds),
+		// 	SavingPlanType:     string(plan.SavingsPlanOffering.PlanType),
+		// }
+		// scrapes <- scrapeResult{
+		// 	Name:               "ec2_vcpu",
+		// 	Value:              vcpu,
+		// 	Region:             region,
+		// 	InstanceType:       planProperties.InstanceType,
+		// 	InstanceLifecycle:  "ondemand",
+		// 	SavingPlanOption:   string(plan.SavingsPlanOffering.PaymentOption),
+		// 	SavingPlanDuration: SecondsToYears(plan.SavingsPlanOffering.DurationSeconds),
+		// 	SavingPlanType:     string(plan.SavingsPlanOffering.PlanType),
+		// }
 	}
 }
 

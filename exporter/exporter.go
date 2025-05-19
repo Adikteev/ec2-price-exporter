@@ -105,17 +105,17 @@ func (e *Exporter) initGauges() {
 		Help:      "Current price of the instance type.",
 	}, []string{"instance_lifecycle", "instance_type", "region", "availability_zone", "product_description", "operating_system", "saving_plan_option", "saving_plan_duration", "saving_plan_type", "memory", "vcpu"})
 
-	e.pricingMetrics["ec2_memory"] = prometheus.NewGaugeVec(prometheus.GaugeOpts{
-		Namespace: "aws_pricing",
-		Name:      "ec2_memory",
-		Help:      "Price of each GB of memory of the instance.",
-	}, []string{"instance_lifecycle", "instance_type", "region", "availability_zone", "saving_plan_option", "saving_plan_duration", "saving_plan_type"})
+	// e.pricingMetrics["ec2_memory"] = prometheus.NewGaugeVec(prometheus.GaugeOpts{
+	// 	Namespace: "aws_pricing",
+	// 	Name:      "ec2_memory",
+	// 	Help:      "Price of each GB of memory of the instance.",
+	// }, []string{"instance_lifecycle", "instance_type", "region", "availability_zone", "saving_plan_option", "saving_plan_duration", "saving_plan_type"})
 
-	e.pricingMetrics["ec2_vcpu"] = prometheus.NewGaugeVec(prometheus.GaugeOpts{
-		Namespace: "aws_pricing",
-		Name:      "ec2_vcpu",
-		Help:      "Price of each VCPU of the instance.",
-	}, []string{"instance_lifecycle", "instance_type", "region", "availability_zone", "saving_plan_option", "saving_plan_duration", "saving_plan_type"})
+	// e.pricingMetrics["ec2_vcpu"] = prometheus.NewGaugeVec(prometheus.GaugeOpts{
+	// 	Namespace: "aws_pricing",
+	// 	Name:      "ec2_vcpu",
+	// 	Help:      "Price of each VCPU of the instance.",
+	// }, []string{"instance_lifecycle", "instance_type", "region", "availability_zone", "saving_plan_option", "saving_plan_duration", "saving_plan_type"})
 }
 
 // Describe outputs metric descriptions.
@@ -196,9 +196,6 @@ func (e *Exporter) scrape(scrapes chan<- scrapeResult) {
 			if len(e.savingPlanTypes) != 0 {
 				e.getSavingPlanPricing(region, scrapes)
 			}
-
-			return
-
 		}(region)
 		wg.Wait()
 	}
@@ -242,17 +239,18 @@ func (e *Exporter) setPricingMetrics(scrapes <-chan scrapeResult) {
 				"memory":               scr.Memory,
 				"vcpu":                 scr.VCpu,
 			}
-		} else if name == "ec2_memory" || name == "ec2_vcpu" {
-			labels = map[string]string{
-				"instance_lifecycle":   scr.InstanceLifecycle,
-				"instance_type":        scr.InstanceType,
-				"region":               scr.Region,
-				"availability_zone":    scr.AvailabilityZone,
-				"saving_plan_option":   scr.SavingPlanOption,
-				"saving_plan_duration": strconv.Itoa(scr.SavingPlanDuration),
-				"saving_plan_type":     scr.SavingPlanType,
-			}
 		}
+		// else if name == "ec2_memory" || name == "ec2_vcpu" {
+		// 	labels = map[string]string{
+		// 		"instance_lifecycle":   scr.InstanceLifecycle,
+		// 		"instance_type":        scr.InstanceType,
+		// 		"region":               scr.Region,
+		// 		"availability_zone":    scr.AvailabilityZone,
+		// 		"saving_plan_option":   scr.SavingPlanOption,
+		// 		"saving_plan_duration": strconv.Itoa(scr.SavingPlanDuration),
+		// 		"saving_plan_type":     scr.SavingPlanType,
+		// 	}
+		// }
 		e.pricingMetrics[name].With(labels).Set(float64(scr.Value))
 	}
 }

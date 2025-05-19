@@ -89,8 +89,6 @@ func main() {
 	validateOperatingSystems(oss)
 	validateSavingPlanTypes(spt)
 
-	exporter.NewExporter(pds, oss, reg, lc, *cache, instRegCompiled, spt)
-
 	exporter, err := exporter.NewExporter(pds, oss, reg, lc, *cache, instRegCompiled, spt)
 	if err != nil {
 		log.Fatal(err)
