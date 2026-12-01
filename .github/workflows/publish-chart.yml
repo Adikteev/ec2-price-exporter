@@ -1,6 +1,7 @@
 name: Release Charts
 
 on:
+  pull_request:
   push:
     branches:
     - master
@@ -32,6 +33,8 @@ jobs:
           version: ${{ env.HELM_VERSION }}
 
       - name: Run chart-releaser
+
+        if: github.event_name != 'pull_request'
         uses: helm/chart-releaser-action@v1.5.0
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
